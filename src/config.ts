@@ -13,7 +13,7 @@ export const SITE = {
   /** Last content update, used as <lastmod> in the sitemap. */
   updated: '2026-10-15',
   /** iPhone app. `testflight`: public beta link; until it is set, /app says the beta opens soon. */
-  app: { testflight: null as string | null, minIOS: '17', email: 'nettools@rockykln.com' },
+  app: { testflight: 'https://testflight.apple.com/join/wCm7z8Gf' as string | null, minIOS: '17', email: 'nettools@rockykln.com' },
   operator: {
     name: 'Linus Klein',
     street: 'Kantstraße 5',

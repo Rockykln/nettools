@@ -3,6 +3,7 @@ import worker, { SiteLookups } from '../src/index';
 import { rateKey } from '../src/core/http';
 import { mapLimit } from '../src/core/async';
 import { cachedJson } from '../src/core/cache';
+import { SITE } from '../src/config';
 
 const events: { blobs: string[] }[] = [];
 const env = {
@@ -49,9 +50,15 @@ describe('routing', () => {
       expect(body, path).toContain('app-icon.svg');
     }
     const overview = await (await call('/app')).text();
-    // Without a TestFlight link the page says the beta opens soon instead of showing a dead button.
-    expect(overview).toContain('opens soon');
-    expect(overview).not.toContain('Join the beta');
+    // With the public TestFlight link the page shows the join button; without it, that the beta opens soon.
+    const link = SITE.app.testflight;
+    if (link) {
+      expect(overview).toContain(`href="${link}"`);
+      expect(overview).not.toContain('opens soon');
+    } else {
+      expect(overview).toContain('opens soon');
+      expect(overview).not.toContain('Join the beta');
+    }
     expect((await call('/APP/Support/')).headers.get('location')).toBe('/app/support');
     const aasa = (await (await call('/.well-known/apple-app-site-association')).json()) as { applinks: { details: { components: { '/': string }[] }[] } };
     expect(aasa.applinks.details[0]!.components.some((c) => c['/'].startsWith('/app'))).toBe(false);
